@@ -1,6 +1,6 @@
 # k-cli-table
 
-K0806 · 文本表格 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0806 · 文本表格 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界文本表格排版引擎，按列宽自动对齐并渲染管道/交互一致的分隔线表格，拒绝越界列数与宽度溢出。
 
@@ -11,7 +11,7 @@ K0806 · 文本表格 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cli_table;`：
 
 ```sh
-k add kense-labs/k-cli-table --version "^0.1.0"
+k add kense-labs/k-cli-table --version "^0.1.1"
 k lock
 k audit
 ```
