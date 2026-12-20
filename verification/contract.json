@@ -1,0 +1,8 @@
+{
+  "scope": "有界文本表格排版引擎，按列宽自动对齐并渲染管道/交互一致的分隔线表格，拒绝越界列数与宽度溢出。",
+  "domain": "列数 0..4、列宽 1..4、对齐模式与最大行宽约束共 48 组排版验证。",
+  "mutant": [
+    "    if total_width > spec.max_width {",
+    "    if total_width > spec.max_width + 10 {"
+  ]
+}
