@@ -1,6 +1,6 @@
 package {
     name = "cli_table"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0806 K 文本表格 (开发与运维 / 命令行工具)"

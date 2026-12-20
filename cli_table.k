@@ -1,7 +1,7 @@
 namespace cli_table;
 
 import std;
-import .internal.core;
+import .internal.cli_table_core;
 
 struct TableSpec {
     cols:        i64  = 2,
@@ -29,20 +29,20 @@ fn print_table(spec: TableSpec&, c0: const u8[:], c1: const u8[:]) -> TableResul
     if spec.cols <= 0 || spec.cols > 4 || spec.col_width <= 0 || spec.col_width > 16 || spec.max_width <= 0 {
         return TableResult { ok: false, rc: 1, line_width: 0, .. };
     }
-    let total_width = core::calc_table_width(spec.cols, spec.col_width, spec.border);
+    let total_width = cli_table_core::calc_table_width(spec.cols, spec.col_width, spec.border);
     if total_width > spec.max_width {
         return TableResult { ok: false, rc: 2, line_width: total_width, .. };
     }
     var buf: u8[>..] = [];
     if spec.border { buf.append("| "); }
-    core::render_cell(buf, c0, spec.col_width, spec.right_align);
+    cli_table_core::render_cell(buf, c0, spec.col_width, spec.right_align);
     if spec.cols >= 2 {
         buf.append(if spec.border { " | " } else { " " });
-        core::render_cell(buf, c1, spec.col_width, spec.right_align);
+        cli_table_core::render_cell(buf, c1, spec.col_width, spec.right_align);
     }
     for _ in 2..spec.cols {
         buf.append(if spec.border { " | " } else { " " });
-        core::render_cell(buf, "-", spec.col_width, spec.right_align);
+        cli_table_core::render_cell(buf, "-", spec.col_width, spec.right_align);
     }
     if spec.border { buf.append(" |"); }
     var res = TableResult { ok: true, rc: 0, line_width: total_width, .. };
