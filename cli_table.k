@@ -18,14 +18,14 @@ struct TableResult {
     output:     u8[..127] = "",
 }
 
-fn table_diagnostic(rc: i64) -> const u8[:] {
+inline fn table_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_column_spec"; }
     if rc == 2 { return "table_width_exceeded"; }
     return "unknown_error";
 }
 
-fn print_table(spec: TableSpec&, c0: const u8[:], c1: const u8[:]) -> TableResult {
+inline fn print_table(spec: TableSpec&, c0: const u8[:], c1: const u8[:]) -> TableResult {
     if spec.cols <= 0 || spec.cols > 4 || spec.col_width <= 0 || spec.col_width > 16 || spec.max_width <= 0 {
         return TableResult { ok: false, rc: 1, line_width: 0, .. };
     }
